@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game Hub</title>
+  <title>Watchtime Games</title>
 
   <style>
     :root {
@@ -85,34 +85,45 @@
 
     .games {
       display: grid;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
       margin-top: 30px;
     }
 
     .games a {
+      aspect-ratio: 1 / 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      justify-content: center;
+      gap: 14px;
       padding: 16px;
-      border-radius: 10px;
+      border-radius: 16px;
       background: var(--card-bg);
       color: var(--link);
       text-decoration: none;
       box-shadow: var(--shadow);
-      text-align: left;
+      text-align: center;
+      transition: transform 0.15s, background-color 0.2s;
     }
 
     .games a:hover {
       background: var(--card-hover);
+      transform: translateY(-3px);
     }
 
     .icon {
-      width: 56px;
-      height: 56px;
-      flex: 0 0 56px;
+      width: 70%;
+      max-width: 140px;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 12px;
       background: var(--icon-bg);
+    }
+
+    .game-name {
+      font-size: 1.1rem;
+      font-weight: 600;
     }
 
     @media (max-width: 420px) {
@@ -123,6 +134,20 @@
       .theme-toggle {
         padding: 8px 10px;
         font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .games {
+        gap: 10px;
+      }
+
+      .games a {
+        padding: 10px;
+      }
+
+      .game-name {
+        font-size: 1rem;
       }
     }
   </style>
@@ -150,22 +175,22 @@
   <nav class="games" aria-label="Games">
     <a href="games/1.8_WASM.html">
       <img class="icon" src="images/minecraft.png" alt="Minecraft icon">
-      <span>Minecraft</span>
+      <span class="game-name">Minecraft</span>
     </a>
 
     <a href="games/2048.html">
       <img class="icon" src="images/2048.png" alt="2048 icon">
-      <span>2048</span>
+      <span class="game-name">2048</span>
     </a>
 
     <a href="games/flappy-bird.html">
       <img class="icon" src="images/flappy-bird.png" alt="Flappy Bird icon">
-      <span>Flappy Bird</span>
+      <span class="game-name">Flappy Bird</span>
     </a>
 
     <a href="games/pac-man.html">
       <img class="icon" src="images/pac-man.png" alt="Pacman icon">
-      <span>Pacman</span>
+      <span class="game-name">Pacman</span>
     </a>
   </nav>
 
@@ -179,7 +204,6 @@
       localStorage.setItem("darkMode", String(isDark));
     }
 
-    // Restore the saved theme when the page loads.
     setTheme(localStorage.getItem("darkMode") === "true");
 
     toggle.addEventListener("click", () => {
