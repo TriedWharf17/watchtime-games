@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Menu</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+      background: #f3f4f6;
+      color: #222;
+    }
+
+    .games {
+      display: grid;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .games a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #fff;
+      color: #2457c5;
+      text-decoration: none;
+      box-shadow: 0 2px 8px #00000012;
+      text-align: left;
+    }
+
+    .games a:hover {
+      background: #e8efff;
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>Choose a Game</h1>
+
+  <nav class="games">
+    <a href="1.8_WASM.html">
+      <img class="icon" src="images/minecraft.png" alt="Minecraft icon">
+      <span>Minecraft</span>
+    </a>
+
+    <a href="2048.html">
+      <img class="icon" src="images/2048.png" alt="2048 icon">
+      <span>2048</span>
+    </a>
+
+    <a href="flappy-bird.html">
+      <img class="icon" src="images/flappy-bird.png" alt="Flappy Bird icon">
+      <span>Flappy Bird</span>
+    </a>
+
+    <a href="pac-man.html">
+      <img class="icon" src="images/pac-man.png" alt="Pacman icon">
+      <span>Pacman</span>
+    </a>
+  </nav>
+</body>
+</html>
