@@ -3,16 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game Menu</title>
+  <title>Game Hub</title>
+
   <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f3f4f6;
+      --text: #222;
+      --card-bg: #fff;
+      --card-hover: #e8efff;
+      --link: #2457c5;
+      --icon-bg: #e5e7eb;
+      --shadow: 0 2px 8px #00000012;
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --page-bg: #181a20;
+      --text: #f3f4f6;
+      --card-bg: #252832;
+      --card-hover: #32394a;
+      --link: #a9c3ff;
+      --icon-bg: #3a3f4b;
+      --shadow: 0 2px 8px #00000040;
+    }
+
     body {
       font-family: system-ui, sans-serif;
       max-width: 600px;
-      margin: 60px auto;
+      margin: 40px auto;
       padding: 0 20px;
       text-align: center;
-      background: #f3f4f6;
-      color: #222;
+      background: var(--page-bg);
+      color: var(--text);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #2457c5;
+      font-size: 28px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .theme-toggle {
+      padding: 10px 14px;
+      border: 1px solid #8885;
+      border-radius: 8px;
+      background: var(--card-bg);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: var(--card-hover);
     }
 
     .games {
@@ -27,15 +95,15 @@
       gap: 16px;
       padding: 16px;
       border-radius: 10px;
-      background: #fff;
-      color: #2457c5;
+      background: var(--card-bg);
+      color: var(--link);
       text-decoration: none;
-      box-shadow: 0 2px 8px #00000012;
+      box-shadow: var(--shadow);
       text-align: left;
     }
 
     .games a:hover {
-      background: #e8efff;
+      background: var(--card-hover);
     }
 
     .icon {
@@ -44,14 +112,42 @@
       flex: 0 0 56px;
       object-fit: cover;
       border-radius: 8px;
-      background: #e5e7eb;
+      background: var(--icon-bg);
+    }
+
+    @media (max-width: 420px) {
+      .site-title {
+        font-size: 1.2rem;
+      }
+
+      .theme-toggle {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
-<body>
-  <h1>Choose a Game</h1>
 
-  <nav class="games">
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎮</div>
+      <h1 class="site-title">Watchtime Games</h1>
+    </div>
+
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      type="button"
+      aria-pressed="false"
+    >
+      🌙 Dark mode
+    </button>
+  </header>
+
+  <h2>Choose a Game</h2>
+
+  <nav class="games" aria-label="Games">
     <a href="1.8_WASM.html">
       <img class="icon" src="images/minecraft.png" alt="Minecraft icon">
       <span>Minecraft</span>
@@ -72,5 +168,24 @@
       <span>Pacman</span>
     </a>
   </nav>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      toggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+      toggle.setAttribute("aria-pressed", String(isDark));
+      localStorage.setItem("darkMode", String(isDark));
+    }
+
+    // Restore the saved theme when the page loads.
+    setTheme(localStorage.getItem("darkMode") === "true");
+
+    toggle.addEventListener("click", () => {
+      const isDark = !document.body.classList.contains("dark-mode");
+      setTheme(isDark);
+    });
+  </script>
 </body>
 </html>
